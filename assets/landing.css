@@ -105,3 +105,28 @@ body{isolation:isolate}
 .table-wrap img[src*="/prefix-"]{width:128px;height:32px;object-fit:contain;image-rendering:pixelated}
 
 .table-wrap td:has(img[src*="/prefix-"]){font-size:0;line-height:0}.table-wrap img[src*="/prefix-"]{vertical-align:middle}
+
+
+/* Consistent map and community navigation on the landing and article headers. */
+.topbar:has(.community-links) { gap: clamp(10px, 1.5vw, 23px); }
+.topbar .community-links { display: flex; align-items: center; gap: 8px; flex: none; }
+.community-links a {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  min-height: 40px; padding: 0 12px; border: 1px solid #61464b;
+  font-size: 13px; color: #eadaca; text-decoration: none; white-space: nowrap;
+}
+.community-links .map-link:hover { border-color: #b49467; background: #241e20; }
+.community-links .discord-link { background: #542831; color: #fff0df; border-color: #a27766; }
+.community-links .discord-link:hover { background: #713b44; }
+@media (max-width: 1200px) {
+  .world-topnav a[href="#meaning"], .world-topnav a[href="#paths"] { display: none; }
+  .topbar:has(.community-links) .edition { display: none; }
+}
+@media (max-width: 760px) {
+  .topbar:has(.community-links) { flex-wrap: wrap; gap: 6px 9px; height: auto; padding-block: 7px; }
+  .topbar:has(.community-links) .brand { flex: 1 1 auto; }
+  .topbar .community-links { order: 5; flex: 0 0 100%; }
+  .topbar .community-links a { flex: 1; min-height: 36px; }
+  .topbar:has(.community-links) .back-to-world { display: none; }
+  .topbar:has(.community-links) + .layout > .sidebar { inset-block-start: 110px; height: calc(100dvh - 110px); }
+}
