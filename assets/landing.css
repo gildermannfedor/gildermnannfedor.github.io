@@ -126,7 +126,7 @@ body{isolation:isolate}
 .community-links .discord-link { background: #542831; color: #fff0df; border-color: #a27766; }
 .community-links .discord-link:hover { background: #713b44; }
 @media (max-width: 1200px) {
-  .world-topnav a[href="#meaning"], .world-topnav a[href="#paths"] { display: none; }
+  .world-topnav a[href="#paths"] { display: none; }
   .topbar:has(.community-links) .edition { display: none; }
 }
 @media (max-width: 760px) {
@@ -137,3 +137,6 @@ body{isolation:isolate}
   .topbar:has(.community-links) .back-to-world { display: none; }
   .topbar:has(.community-links) + .layout > .sidebar { inset-block-start: 110px; height: calc(100dvh - 110px); }
 }
+
+.landing .world-topnav a,.back-to-world{white-space:nowrap}
+@media(min-width:1051px) and (max-width:1230px){.landing .world-topnav{gap:15px}.landing .world-topbar .brand{min-width:172px}.landing .world-topbar .search-open{min-width:134px}.landing .world-topbar .search-open kbd{display:none}}

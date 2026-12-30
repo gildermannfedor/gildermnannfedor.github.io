@@ -48,3 +48,6 @@ body{background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans)}a{color:var
 .crumbs a:hover,.crumbs a:focus-visible{color:#f3ce92;text-decoration:underline}
 @media(max-width:820px){.crumbs{margin-bottom:10px;font-size:12px}.crumbs a{min-height:36px}}
 @media print{.crumbs{display:none}}
+.project-info .article-head:after{display:none}
+.project-info .prose{max-width:66ch}
+@media(min-width:1181px){.project-info main{grid-column:2 / -1;max-width:900px}}
