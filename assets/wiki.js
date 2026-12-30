@@ -8,6 +8,26 @@
   const info = document.querySelector('.search-info');
   const opener = document.querySelector('.search-open');
   const main = document.querySelector('main');
+  const copyButton = document.querySelector('.copy-server');
+  if (copyButton) {
+    const status = document.querySelector('[data-copy-state]');
+    let reset;
+    copyButton.addEventListener('click', async () => {
+      clearTimeout(reset);
+      try {
+        await navigator.clipboard.writeText(copyButton.dataset.address);
+        status.textContent = 'Адрес скопирован';
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents(copyButton.querySelector('span'));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = 'Скопируйте выделенный адрес';
+      }
+      reset = setTimeout(() => {status.textContent = 'Скопировать адрес';}, 3200);
+    });
+  }
   let corpus, pending, returnFocus;
   const normalize = value => value.toLocaleLowerCase('ru').replaceAll('ё','е');
   let itemIcons, iconPending;

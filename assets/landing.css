@@ -18,6 +18,13 @@
 @media(prefers-reduced-motion:reduce){.emblem-scene,.hero-copy h1,.hero-statement,.world-intro,.hero-copy .hero-actions,.hero-baseline{animation:none!important}.path-entry:hover .item-art,.world-button:hover{transform:none}.world-topnav a::after,.world-button>span,.world-text-link>span,.path-action b{transition:none}}
 @media print{.world-hero,.world-section,.world-archive{color:black;background:white;break-inside:avoid}.landing .world-topbar,.hero-grain,.emblem-scene,.moth-divider,.landing .sidebar{display:none!important}.hero-contents{display:block}.world-section,.world-archive{margin:30px 0;width:100%}.landing footer{display:none}.world-hero h1,.world-section h2,.world-section h3{color:black}}
 }
+.join-address{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;color:var(--ash);font:13px/1.35 var(--sans)}
+.copy-server{display:inline-flex;align-items:center;gap:12px;padding:8px 0;border:none;border-bottom:1px solid #765637;background:none;color:#f2d5a5;font:19px/1.25 var(--serif);cursor:pointer}
+.copy-server svg{width:17px;height:17px}
+.copy-server span{user-select:text}
+.copy-server:hover,.copy-server:focus-visible{color:#fff3dd;border-color:#e6bc77}
+@media(max-width:700px){.join-address{justify-content:center;gap:5px 12px}.copy-server{font-size:17px}}
+@media(max-width:420px){.join-address{flex-direction:column;margin-top:15px}.join-address [data-copy-state]{font-size:12px}}
 
 
 /* Bronze, wine and graphite: drawn atmosphere, no added image assets. */
