@@ -25,9 +25,16 @@ jobs:
         shell: bash
         run: |
           mkdir _site
-          cp -- *.html search.json .nojekyll _site/
+          cp -- *.html search.json .nojekyll robots.txt sitemap.xml _site/
+          # Include only a valid public IndexNow proof, never arbitrary text files.
+          for proof in *.txt; do
+            if [[ "$proof" =~ ^[0-9a-f]{32}\.txt$ && -f "$proof" && ! -L "$proof" ]]; then
+              [[ "$(<"$proof")" == "${proof%.txt}" ]] || exit 1
+              cp -- "$proof" _site/
+            fi
+          done
           mkdir _site/assets
-          cp -- assets/wiki.css assets/landing.css assets/wiki.js assets/mark.svg assets/favicon.svg assets/Marmelad-Regular.ttf assets/item-textures.svg assets/item-icons.json _site/assets/
+          cp -- assets/wiki.css assets/landing.css assets/wiki.js assets/mark.svg assets/favicon.svg assets/Marmelad-Regular.ttf assets/item-textures.svg assets/item-icons.json assets/erratis-share.jpg _site/assets/
           mkdir _site/assets/items
           cp -- assets/items/*.png _site/assets/items/
       - uses: actions/upload-pages-artifact@v3
